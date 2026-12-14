@@ -109,32 +109,41 @@ var script = {
     },
 
     loadScript(url) {
-      //return new Promise(function (resolve) {
-      var my_script = document.head.querySelector("#katcha-script");
-      let script = my_script || document.createElement("script");
-      script.src = url;
-      script.id = "katcha-script";
-      script.defer = true;
+      if (window.katcha) {
+        this.initialize();
+        return;
+      }
 
-      if (!my_script) {
+      let script = document.head.querySelector("#katcha-script");
+
+      if (!script || !window.katchaWidgetLoading) {
+        const isNew = !script;
+
+        if (isNew) {
+          script = document.createElement("script");
+          script.src = url;
+          script.id = "katcha-script";
+          script.defer = true;
+        }
+
         window.katchaWidgetLoading = new Promise((resolve, reject) => {
-          script.onload = () => {
-            resolve();
-            this.initialize();
-          };
+          script.addEventListener("load", resolve, {
+            once: true
+          });
+          script.addEventListener("error", () => {
+            script.remove();
+            delete window.katchaWidgetLoading;
+            reject(new Error("Failed to load the Katcha widget"));
+          }, {
+            once: true
+          });
         });
+        if (isNew) document.head.appendChild(script);
       }
 
-      if (my_script) {
-        window.katchaWidgetLoading.then(() => {
-          this.initialize(); //resolve();
-        });
-      }
-
-      if (!my_script) {
-        document.head.appendChild(script);
-      } //   });
-
+      window.katchaWidgetLoading.then(() => {
+        if (document.getElementById(this.id)) this.initialize();
+      }).catch(error => this.$emit("onError", error));
     },
 
     initialize() {
@@ -252,7 +261,7 @@ var __vue_staticRenderFns__ = [];
 const __vue_inject_styles__ = undefined;
 /* scoped */
 
-const __vue_scope_id__ = "data-v-73f9c7a5";
+const __vue_scope_id__ = "data-v-1be5facc";
 /* module identifier */
 
 const __vue_module_identifier__ = undefined;

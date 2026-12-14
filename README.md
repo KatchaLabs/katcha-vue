@@ -8,11 +8,11 @@ If you use Vue version 3 please go to [this link](https://docs.katcha.eu/plugins
 
 You can install this library via npm with:
 
-- vue2: `npm install katcha-vue --save`
+- vue2: `npm install @katcha/vue --save`
 
 or via yarn:
 
-- vue2: `yarn add katcha-vue`
+- vue2: `yarn add @katcha/vue`
 
 or via script tag (`Vue` must be globally available)
 
@@ -32,7 +32,7 @@ or via script tag (`Vue` must be globally available)
   </template>
 
   <script>
-    import KatchaVue from 'katcha-vue';
+    import KatchaVue from '@katcha/vue';
     export default {
       components: { KatchaVue }
     };
@@ -53,7 +53,7 @@ or via script tag (`Vue` must be globally available)
   </template>
 
   <script>
-  import KatchaVue from "katcha-vue";
+  import KatchaVue from "@katcha/vue";
   export default {
     components: { KatchaVue },
     methods: {
@@ -85,7 +85,7 @@ or via script tag (`Vue` must be globally available)
   </template>
 
   <script>
-  import KatchaVue from "katcha-vue";
+  import KatchaVue from "@katcha/vue";
   export default {
     components: { KatchaVue },
     methods: {

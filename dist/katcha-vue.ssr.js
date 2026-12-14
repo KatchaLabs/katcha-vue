@@ -155,34 +155,43 @@ function _nonIterableRest() {
     loadScript: function loadScript(url) {
       var _this = this;
 
-      //return new Promise(function (resolve) {
-      var my_script = document.head.querySelector("#katcha-script");
-      var script = my_script || document.createElement("script");
-      script.src = url;
-      script.id = "katcha-script";
-      script.defer = true;
+      if (window.katcha) {
+        this.initialize();
+        return;
+      }
 
-      if (!my_script) {
+      var script = document.head.querySelector("#katcha-script");
+
+      if (!script || !window.katchaWidgetLoading) {
+        var isNew = !script;
+
+        if (isNew) {
+          script = document.createElement("script");
+          script.src = url;
+          script.id = "katcha-script";
+          script.defer = true;
+        }
+
         window.katchaWidgetLoading = new Promise(function (resolve, reject) {
-          script.onload = function () {
-            resolve();
-
-            _this.initialize();
-          };
+          script.addEventListener("load", resolve, {
+            once: true
+          });
+          script.addEventListener("error", function () {
+            script.remove();
+            delete window.katchaWidgetLoading;
+            reject(new Error("Failed to load the Katcha widget"));
+          }, {
+            once: true
+          });
         });
+        if (isNew) document.head.appendChild(script);
       }
 
-      if (my_script) {
-        window.katchaWidgetLoading.then(function () {
-          _this.initialize(); //resolve();
-
-        });
-      }
-
-      if (!my_script) {
-        document.head.appendChild(script);
-      } //   });
-
+      window.katchaWidgetLoading.then(function () {
+        if (document.getElementById(_this.id)) _this.initialize();
+      }).catch(function (error) {
+        return _this.$emit("onError", error);
+      });
     },
     initialize: function initialize() {
       var _this2 = this;
@@ -294,10 +303,10 @@ var __vue_staticRenderFns__ = [];
 var __vue_inject_styles__ = undefined;
 /* scoped */
 
-var __vue_scope_id__ = "data-v-73f9c7a5";
+var __vue_scope_id__ = "data-v-1be5facc";
 /* module identifier */
 
-var __vue_module_identifier__ = "data-v-73f9c7a5";
+var __vue_module_identifier__ = "data-v-1be5facc";
 /* functional template */
 
 var __vue_is_functional_template__ = false;

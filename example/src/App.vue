@@ -11,7 +11,7 @@
 </template>
 
 <script>
-import KatchaVue from "katcha-vue";
+import KatchaVue from "@katcha/vue";
 
 export default {
     methods: {
